@@ -18,15 +18,33 @@
       <img src="assets/img/site/logo-branca.png" alt="La Rock | 3D Studio" class="logo-light">
       <img src="assets/img/site/logo-preta.png" alt="La Rock | 3D Studio" class="logo-dark">
     </a>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="sobre.html" class="active">Sobre nós</a>
-      <a href="projetos.html">Projetos</a>
-      <a href="mailto:oi@larock3dstudio.com.br" class="btn">Fale conosco</a>
-    </nav>
-    <button class="nav-toggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <div class="header-actions">
+      <a href="mailto:oi@larock3dstudio.com.br" class="btn btn-light header-cta">Fale conosco</a>
+      <button class="menu-trigger" aria-label="Abrir menu" aria-expanded="false">
+        <span class="menu-trigger-lines"><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
+
+<div class="offcanvas-backdrop"></div>
+<nav class="offcanvas-nav" aria-hidden="true">
+  <button class="offcanvas-close" aria-label="Fechar menu">&times;</button>
+  <div class="offcanvas-links">
+    <a href="index.html" style="--i:0ms">Home</a>
+    <a href="sobre.html" class="active" style="--i:70ms">Sobre nós</a>
+    <a href="projetos.html" style="--i:140ms">Projetos</a>
+  </div>
+  <div class="offcanvas-meta">
+    <a href="mailto:oi@larock3dstudio.com.br">oi@larock3dstudio.com.br</a>
+    <div class="offcanvas-socials">
+      <a href="https://www.facebook.com/larock3dstudio" target="_blank" rel="noopener" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9h3V6h-3c-2 0-3 1.2-3 3v2H8v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+      <a href="https://www.instagram.com/larock3dstudio/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://wa.me/5547992827002" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3.6-6.7M20 12l-1-4-4 1"/><path d="M8.5 8.5c-.3 2 2 5.5 4 6 .8.2 1.5-.3 2-1"/></svg></a>
+    </div>
+  </div>
+</nav>
 
 <section class="page-hero with-bg" style="background-image:url('assets/img/portfolio/helena-01.jpg')">
   <div class="container">
@@ -59,23 +77,23 @@
       <span class="eyebrow">Equipe</span>
       <h2>Quem faz acontecer</h2>
     </div>
-    <div class="team-grid">
-      <div class="team-card reveal">
+    <div class="team-grid stagger">
+      <div class="team-card">
         <div class="photo"><img src="assets/img/team/douglas-da-rocha.jpg" alt="Douglas da Rocha"></div>
         <div class="name">Douglas da Rocha</div>
         <div class="role">Diretor de Criação &amp; Artista 3D</div>
       </div>
-      <div class="team-card reveal">
+      <div class="team-card">
         <div class="photo"><img src="assets/img/team/lucas-dubal.jpg" alt="Lucas Dubal"></div>
         <div class="name">Lucas Dubal</div>
         <div class="role">Artista 3D Parceiro</div>
       </div>
-      <div class="team-card reveal">
+      <div class="team-card">
         <div class="photo"><img src="assets/img/team/andresa-adriano.jpeg" alt="Andresa Adriano"></div>
         <div class="name">Andresa Adriano</div>
         <div class="role">Consultora Comercial</div>
       </div>
-      <div class="team-card reveal">
+      <div class="team-card">
         <div class="photo"><img src="assets/img/team/elvis-linhares.jpg" alt="Elvis O. Linhares"></div>
         <div class="name">Elvis O. Linhares</div>
         <div class="role">Social Media &amp; Designer</div>

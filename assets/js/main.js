@@ -2,8 +2,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.getElementById("site-header");
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector("nav.main-nav");
 
   const onScroll = () => {
     if (window.scrollY > 40) header.classList.add("is-scrolled");
@@ -12,22 +10,41 @@ document.addEventListener("DOMContentLoaded", () => {
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      nav.classList.toggle("open");
-      toggle.classList.toggle("active");
-      document.body.classList.toggle("menu-open");
-    });
-    nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.classList.remove("active");
-        document.body.classList.remove("menu-open");
-      })
-    );
-  }
+  // ---------- off-canvas menu ----------
+  const trigger = document.querySelector(".menu-trigger");
+  const closeBtn = document.querySelector(".offcanvas-close");
+  const backdrop = document.querySelector(".offcanvas-backdrop");
+  const offcanvas = document.querySelector(".offcanvas-nav");
 
-  // scroll reveal
+  const openMenu = () => {
+    document.body.classList.add("offcanvas-open");
+    trigger?.setAttribute("aria-expanded", "true");
+    offcanvas?.setAttribute("aria-hidden", "false");
+  };
+  const closeMenu = () => {
+    document.body.classList.remove("offcanvas-open");
+    trigger?.setAttribute("aria-expanded", "false");
+    offcanvas?.setAttribute("aria-hidden", "true");
+  };
+
+  trigger?.addEventListener("click", () => {
+    document.body.classList.contains("offcanvas-open") ? closeMenu() : openMenu();
+  });
+  closeBtn?.addEventListener("click", closeMenu);
+  backdrop?.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+  offcanvas?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+  // ---------- scroll reveal (with stagger inside .stagger groups) ----------
+  document.querySelectorAll(".stagger").forEach((group) => {
+    Array.from(group.children).forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.transitionDelay = `${i * 90}ms`;
+    });
+  });
+
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length) {
     const io = new IntersectionObserver(
@@ -46,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  // portfolio filter
+  // ---------- portfolio filter ----------
   const filterBar = document.querySelector(".filter-bar");
   if (filterBar) {
     const buttons = filterBar.querySelectorAll("button");
@@ -62,6 +79,76 @@ document.addEventListener("DOMContentLoaded", () => {
           card.classList.toggle("hidden", !show);
         });
       });
+    });
+  }
+
+  // ---------- inline text image preview that follows the cursor ----------
+  document.querySelectorAll(".preview-word").forEach((word) => {
+    const thumb = word.querySelector(".thumb");
+    if (!thumb) return;
+    word.addEventListener("mousemove", (e) => {
+      const rect = word.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      thumb.style.left = `${x}px`;
+      thumb.style.transform = "translate(-50%, 0) scale(1)";
+    });
+    word.addEventListener("mouseenter", (e) => {
+      const rect = word.getBoundingClientRect();
+      thumb.style.left = `${e.clientX - rect.left}px`;
+    });
+  });
+
+  // ---------- lightbox for project galleries ----------
+  const galleryLinks = Array.from(document.querySelectorAll(".gallery a"));
+  if (galleryLinks.length) {
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.innerHTML = `
+      <button class="lightbox-close" aria-label="Fechar">&times;</button>
+      <button class="lightbox-prev" aria-label="Anterior">&#8249;</button>
+      <img alt="">
+      <button class="lightbox-next" aria-label="Próxima">&#8250;</button>
+      <span class="lightbox-counter"></span>
+    `;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector("img");
+    const counter = lb.querySelector(".lightbox-counter");
+    let current = 0;
+
+    const show = (i) => {
+      current = (i + galleryLinks.length) % galleryLinks.length;
+      const link = galleryLinks[current];
+      lbImg.src = link.href;
+      lbImg.alt = link.querySelector("img")?.alt || "";
+      counter.textContent = `${current + 1} / ${galleryLinks.length}`;
+    };
+    const open = (i) => {
+      show(i);
+      lb.classList.add("open");
+      document.body.classList.add("lightbox-open");
+    };
+    const close = () => {
+      lb.classList.remove("open");
+      document.body.classList.remove("lightbox-open");
+    };
+
+    galleryLinks.forEach((link, i) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        open(i);
+      });
+    });
+    lb.querySelector(".lightbox-close").addEventListener("click", close);
+    lb.querySelector(".lightbox-prev").addEventListener("click", () => show(current - 1));
+    lb.querySelector(".lightbox-next").addEventListener("click", () => show(current + 1));
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
     });
   }
 });
