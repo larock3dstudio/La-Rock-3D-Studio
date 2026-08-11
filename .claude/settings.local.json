@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl --version)",
+      "Bash(bash \"/c/Users/dougl/AppData/Local/Temp/claude/D--La-Rock-Site/f88b3afe-8445-4ec1-b39c-b959b097ee05/scratchpad/download.sh\")",
+      "Bash(npx --version)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\dougl\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--La-Rock-Site\\\\f88b3afe-8445-4ec1-b39c-b959b097ee05\\\\scratchpad\\\\serve.ps1\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8642/index.html)"
+    ]
+  }
+}
