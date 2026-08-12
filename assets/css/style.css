@@ -283,17 +283,26 @@ section.tight { padding: 70px 0; }
 .section-dark .stat .label { color: rgba(255,255,255,0.65); }
 
 /* 2-image parallax collage (matches Salient's stacked/offset image rows) */
-.collage2 { position: relative; height: 640px; }
+.collage2 { position: relative; height: 90vh; }
 .collage2 .base { position: absolute; inset: 0 10% 0 0; border-radius: 3px; overflow: hidden; }
-.collage2 .base img { width: 100%; height: 100%; object-fit: cover; }
+.collage2 .base img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.22); will-change: transform; }
 .collage2 .overlap {
   position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 46%; aspect-ratio: 252/449; border-radius: 3px; overflow: hidden;
-  box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+  width: 42%; height: 50vh; border-radius: 3px; overflow: hidden;
+  box-shadow: 0 50px 100px rgba(0,0,0,0.4);
 }
-.collage2 .overlap img { width: 100%; height: 100%; object-fit: cover; }
+.collage2 .overlap img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); will-change: transform; }
 .collage2.flip .base { inset: 0 0 0 10%; }
 .collage2.flip .overlap { left: auto; right: 0; }
+
+@media (max-width: 980px) {
+  .collage2 { height: 70vh; }
+  .collage2 .overlap { height: 40vh; width: 46%; }
+}
+@media (max-width: 720px) {
+  .collage2 { height: 60vh; }
+  .collage2 .overlap { height: 35vh; width: 55%; }
+}
 
 /* inline images within body text (always visible, small circular) */
 .inline-images-text { font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 300; line-height: 1.5; font-family: var(--font-head); }

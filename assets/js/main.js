@@ -11,6 +11,37 @@ document.addEventListener("DOMContentLoaded", () => {
       .join(" ");
   });
 
+  // ---------- collage parallax on scroll ----------
+  const parallaxEls = [];
+  document.querySelectorAll(".collage2 .base img").forEach((el) => parallaxEls.push({ el, speed: 0.06 }));
+  document.querySelectorAll(".collage2 .overlap img").forEach((el) => parallaxEls.push({ el, speed: 0.16 }));
+
+  if (parallaxEls.length) {
+    let ticking = false;
+    const updateParallax = () => {
+      const vh = window.innerHeight;
+      parallaxEls.forEach(({ el, speed }) => {
+        const rect = el.parentElement.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+        const scale = speed > 0.1 ? 1.3 : 1.22;
+        el.style.transform = `translateY(${(centerOffset * speed * -1).toFixed(1)}px) scale(${scale})`;
+      });
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateParallax);
+    updateParallax();
+  }
+
   // ---------- draggable project carousel ----------
   document.querySelectorAll(".carousel-track").forEach((track) => {
     const bar = track.parentElement.querySelector(".carousel-progress .bar");
