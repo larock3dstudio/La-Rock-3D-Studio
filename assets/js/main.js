@@ -13,18 +13,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- collage parallax on scroll ----------
   const parallaxEls = [];
-  document.querySelectorAll(".collage2 .base img").forEach((el) => parallaxEls.push({ el, speed: 0.06 }));
-  document.querySelectorAll(".collage2 .overlap img").forEach((el) => parallaxEls.push({ el, speed: 0.16 }));
+  document.querySelectorAll(".collage2 .base img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
+  document.querySelectorAll(".collage2 .overlap img").forEach((el) => parallaxEls.push({ el, speed: 0.1, max: 35, scale: 1.18 }));
 
   if (parallaxEls.length) {
     let ticking = false;
     const updateParallax = () => {
       const vh = window.innerHeight;
-      parallaxEls.forEach(({ el, speed }) => {
+      parallaxEls.forEach(({ el, speed, max, scale }) => {
         const rect = el.parentElement.getBoundingClientRect();
         const centerOffset = rect.top + rect.height / 2 - vh / 2;
-        const scale = speed > 0.1 ? 1.3 : 1.22;
-        el.style.transform = `translateY(${(centerOffset * speed * -1).toFixed(1)}px) scale(${scale})`;
+        const shift = Math.max(-max, Math.min(max, centerOffset * speed * -1));
+        el.style.transform = `translateY(${shift.toFixed(1)}px) scale(${scale})`;
       });
       ticking = false;
     };
