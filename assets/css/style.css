@@ -385,10 +385,10 @@ section.tight { padding: 70px 0; }
   margin: 0 12px 12px 0;
 }
 
-/* ---------- draggable project carousel ---------- */
-.carousel-wrap { position: relative; }
+/* ---------- draggable project carousel (full-bleed) ---------- */
+.carousel-wrap { position: relative; padding: 0 6%; }
 .carousel-track {
-  display: flex; gap: 22px; overflow-x: auto;
+  display: flex; gap: 28px; overflow-x: auto;
   scroll-snap-type: x proximity;
   padding-bottom: 8px;
   -ms-overflow-style: none; scrollbar-width: none;
@@ -397,22 +397,44 @@ section.tight { padding: 70px 0; }
 .carousel-track::-webkit-scrollbar { display: none; }
 .carousel-track.dragging { cursor: grabbing; scroll-snap-type: none; }
 .carousel-track .c-card {
-  flex: 0 0 auto; width: 260px; scroll-snap-align: start;
+  flex: 0 0 auto; width: clamp(280px, 26vw, 460px); scroll-snap-align: start;
 }
-.carousel-track .c-card .c-img { aspect-ratio: 4/5; border-radius: 3px; overflow: hidden; background: var(--black); }
+.carousel-track .c-card .c-img { aspect-ratio: 6/5; border-radius: 3px; overflow: hidden; background: var(--black); }
 .carousel-track .c-card .c-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
 .carousel-track .c-card:hover .c-img img { transform: scale(1.06); }
 .carousel-track .c-card .c-title {
-  display: inline-block; position: relative; margin: 16px 0 4px; font-weight: 600;
+  display: inline-block; position: relative; margin: 20px 0 6px; font-size: 1.2rem; font-weight: 600;
 }
 .carousel-track .c-card .c-title::after {
   content: ""; position: absolute; left: 0; bottom: -3px; width: 0; height: 1px; background: var(--ink);
   transition: width 0.3s var(--ease);
 }
 .carousel-track .c-card:hover .c-title::after { width: 100%; }
-.carousel-track .c-card .c-caption { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
-.carousel-progress { height: 3px; background: var(--line); border-radius: 3px; margin-top: 22px; overflow: hidden; }
+.carousel-track .c-card .c-caption { font-size: 0.92rem; color: var(--ink-soft); margin: 0; }
+
+.carousel-arrow {
+  position: absolute; top: calc(50% - 20px); transform: translateY(-50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--white); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; line-height: 1; color: var(--ink);
+  cursor: pointer; z-index: 5;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.16);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.carousel-arrow:hover { background: var(--ink); color: var(--white); transform: translateY(-50%) scale(1.06); }
+.carousel-arrow.prev { left: 1%; }
+.carousel-arrow.next { right: 1%; }
+.carousel-arrow[disabled] { opacity: 0; pointer-events: none; }
+
+.carousel-progress { height: 3px; background: var(--line); border-radius: 3px; margin: 26px 6% 0; overflow: hidden; }
 .carousel-progress .bar { height: 100%; width: 25%; background: var(--accent); border-radius: 3px; transition: transform 0.15s linear; transform-origin: left; }
+
+@media (max-width: 720px) {
+  .carousel-wrap { padding: 0 5%; }
+  .carousel-arrow { display: none; }
+  .carousel-progress { margin: 22px 5% 0; }
+}
 
 /* ---------- gradient ticker section ---------- */
 .gradient-section {

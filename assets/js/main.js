@@ -76,6 +76,32 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       track.scrollLeft = startScroll - (e.pageX - startX);
     });
+
+    // prev/next arrows
+    const wrap = track.closest(".carousel-wrap");
+    const prevBtn = wrap?.querySelector(".carousel-arrow.prev");
+    const nextBtn = wrap?.querySelector(".carousel-arrow.next");
+    const step = () => {
+      const card = track.querySelector(".c-card");
+      if (!card) return track.clientWidth * 0.8;
+      const style = getComputedStyle(track);
+      return card.getBoundingClientRect().width + parseFloat(style.gap || 28);
+    };
+    const updateArrows = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (!prevBtn || !nextBtn) return;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= max - 4;
+    };
+    prevBtn?.addEventListener("click", () => {
+      track.scrollBy({ left: -step(), behavior: "smooth" });
+    });
+    nextBtn?.addEventListener("click", () => {
+      track.scrollBy({ left: step(), behavior: "smooth" });
+    });
+    track.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    updateArrows();
   });
 
   const onScroll = () => {
