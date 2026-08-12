@@ -11,6 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
       .join(" ");
   });
 
+  // ---------- cursor-following "view" indicator on portfolio cards ----------
+  document.querySelectorAll(".portfolio-split .p-img").forEach((box) => {
+    const tag = box.querySelector(".view-tag");
+    if (!tag) return;
+    box.addEventListener("mousemove", (e) => {
+      const rect = box.getBoundingClientRect();
+      tag.style.left = `${e.clientX - rect.left}px`;
+      tag.style.top = `${e.clientY - rect.top}px`;
+    });
+  });
+
   // ---------- collage parallax on scroll ----------
   const parallaxEls = [];
   document.querySelectorAll(".media-base img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
