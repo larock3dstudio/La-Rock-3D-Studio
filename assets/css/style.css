@@ -312,20 +312,18 @@ section.tight { padding: 70px 0; }
 .marquee {
   overflow: hidden;
   white-space: nowrap;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 26px 0;
+  padding: 6px 0;
 }
-.section-dark .marquee { border-color: rgba(255,255,255,0.15); }
 .marquee-track {
   display: inline-flex;
-  gap: 3rem;
-  animation: marquee 26s linear infinite;
+  gap: 2vw;
+  animation: marquee 30s linear infinite;
 }
 .marquee-track span {
   font-family: var(--font-head);
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-size: 10vw;
+  line-height: 1.05;
+  font-weight: 700;
   color: var(--ink-soft);
   opacity: 0.55;
   white-space: nowrap;
@@ -384,15 +382,11 @@ section.tight { padding: 70px 0; }
   background: linear-gradient(183deg, rgb(158,190,231) 5%, rgb(220,240,255) 90%);
   overflow: hidden; position: relative;
 }
-.gradient-section .marquee { border: 0; }
 .gradient-section .marquee-track span { color: rgba(255,255,255,0.9); opacity: 1; }
 .gradient-section .overlap-img {
-  display: block; max-width: 1000px; width: 78%; margin: -9vw auto 0; position: relative; z-index: 2;
+  display: block; width: 100%; margin: -10.5vw 0 0; position: relative; z-index: 2;
 }
 .gradient-section .overlap-img img { width: 100%; display: block; }
-@media (max-width: 720px) {
-  .gradient-section .overlap-img { width: 94%; margin-top: -18vw; }
-}
 
 /* ---------- portfolio split (heading/button + vertical card stack) ---------- */
 .portfolio-split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
