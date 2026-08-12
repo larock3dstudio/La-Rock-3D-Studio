@@ -317,8 +317,10 @@ section.tight { padding: 70px 0; }
 .marquee-track {
   display: inline-flex;
   gap: 2vw;
-  animation: marquee 30s linear infinite;
+  animation: marquee 60s linear infinite;
 }
+.marquee-track.slower { animation-duration: 80s; }
+.marquee-track.slowest { animation-duration: 110s; }
 .marquee-track span {
   font-family: var(--font-head);
   font-size: 10vw;
@@ -381,6 +383,7 @@ section.tight { padding: 70px 0; }
 .gradient-section {
   background: linear-gradient(183deg, rgb(158,190,231) 5%, rgb(220,240,255) 90%);
   overflow: hidden; position: relative;
+  padding: 6vw 0 0;
 }
 .gradient-section .marquee-track span { color: rgba(255,255,255,0.9); opacity: 1; }
 .gradient-section .overlap-img {
