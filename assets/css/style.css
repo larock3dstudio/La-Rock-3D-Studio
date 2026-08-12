@@ -460,7 +460,7 @@ section.tight { padding: 70px 0; }
 .gradient-section .overlap-img img { width: 100%; display: block; image-rendering: -webkit-optimize-contrast; }
 
 /* ---------- portfolio split (heading/button + vertical card stack) ---------- */
-.portfolio-split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; min-width: 0; }
+.portfolio-split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; min-width: 0; padding: 0 6%; }
 .portfolio-split > * { min-width: 0; }
 .portfolio-split-text { position: sticky; top: 130px; }
 .portfolio-split .stack { display: grid; gap: 35px; min-width: 0; }
