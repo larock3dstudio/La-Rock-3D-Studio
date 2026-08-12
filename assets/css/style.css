@@ -232,7 +232,7 @@ body.offcanvas-open { overflow: hidden; }
 .hero .hero-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; text-align: center; }
 .hero .eyebrow { color: var(--accent); }
 .hero h1 { font-size: clamp(2.6rem, 5.2vw, 5.6rem); white-space: nowrap; }
-.hero p.lead { font-size: 1.15rem; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto; }
+.hero p.lead { font-size: 1.15rem; color: rgba(255,255,255,0.85); max-width: 950px; margin: 0 auto; }
 
 @media (max-width: 720px) {
   .hero h1 { white-space: normal; font-size: clamp(2.2rem, 9vw, 3rem); }
