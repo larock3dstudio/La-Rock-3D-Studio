@@ -3,6 +3,50 @@
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.getElementById("site-header");
 
+  // ---------- hero word-stagger load animation ----------
+  document.querySelectorAll(".load-stagger").forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words
+      .map((w, i) => `<span style="animation-delay:${150 + i * 45}ms">${w}</span>`)
+      .join(" ");
+  });
+
+  // ---------- draggable project carousel ----------
+  document.querySelectorAll(".carousel-track").forEach((track) => {
+    const bar = track.parentElement.querySelector(".carousel-progress .bar");
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    const updateBar = () => {
+      if (!bar) return;
+      const max = track.scrollWidth - track.clientWidth;
+      const ratio = max > 0 ? track.scrollLeft / max : 0;
+      const barWidth = (track.clientWidth / track.scrollWidth) * 100;
+      bar.style.width = `${barWidth}%`;
+      bar.style.transform = `translateX(${ratio * (100 / barWidth - 1) * 100}%)`;
+    };
+    updateBar();
+    track.addEventListener("scroll", updateBar, { passive: true });
+    window.addEventListener("resize", updateBar);
+
+    track.addEventListener("mousedown", (e) => {
+      isDown = true;
+      track.classList.add("dragging");
+      startX = e.pageX;
+      startScroll = track.scrollLeft;
+    });
+    window.addEventListener("mouseup", () => {
+      isDown = false;
+      track.classList.remove("dragging");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      track.scrollLeft = startScroll - (e.pageX - startX);
+    });
+  });
+
   const onScroll = () => {
     if (window.scrollY > 40) header.classList.add("is-scrolled");
     else header.classList.remove("is-scrolled");
