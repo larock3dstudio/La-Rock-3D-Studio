@@ -386,6 +386,7 @@ section.tight { padding: 70px 0; }
   padding: 3vw 0 0;
 }
 .gradient-section .marquee-track span { color: rgba(255,255,255,0.9); opacity: 1; }
+.gradient-section .marquee:first-of-type { position: relative; z-index: 3; }
 .gradient-section .overlap-img {
   display: block; width: 100%; margin: -20vw 0 0; position: relative; z-index: 2;
 }
