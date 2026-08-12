@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const parallaxEls = [];
   document.querySelectorAll(".media-base img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
   document.querySelectorAll(".media-float img").forEach((el) => parallaxEls.push({ el, speed: 0.14, max: 45, scale: 1.18 }));
-  document.querySelectorAll(".team-card-v2 img").forEach((el) => parallaxEls.push({ el, speed: 0.06, max: 20, scale: 1.1 }));
   document.querySelectorAll(".solutions-media img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
 
   if (parallaxEls.length) {

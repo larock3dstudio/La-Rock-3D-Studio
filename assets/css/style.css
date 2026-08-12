@@ -520,27 +520,24 @@ section.tight { padding: 70px 0; }
 .team-intro-sticky { position: sticky; top: 130px; }
 .team-intro-sticky p { color: var(--ink-soft); margin-top: 14px; }
 .team-intro-sticky hr { border: 0; border-top: 1px solid var(--line); margin-top: 40px; }
-.team-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-left: 6%; }
-.team-card-v2 { position: relative; aspect-ratio: 3/4; border-radius: 3px; overflow: hidden; background: var(--black); }
-.team-card-v2 img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); will-change: transform; }
-.team-card-v2::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.8) 100%);
-}
-.team-card-v2 .info { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 2; color: var(--white); }
+.team-grid-2x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-left: 6%; }
+.team-card-v2 { text-align: center; }
+.team-card-v2 .avatar { position: relative; width: 148px; height: 148px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; background: var(--black); }
+.team-card-v2 .avatar img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+.team-card-v2:hover .avatar img { transform: scale(1.08); }
 .team-card-v2 .info .name { font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; }
-.team-card-v2 .info .role { font-size: 0.82rem; color: rgba(255,255,255,0.75); margin-top: 2px; }
-.team-card-v2 .card-socials { position: absolute; top: 18px; right: 18px; display: flex; gap: 10px; z-index: 2; opacity: 0; transform: translateY(-6px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
-.team-card-v2:hover .card-socials { opacity: 1; transform: translateY(0); }
-.team-card-v2 .card-socials a { color: var(--white); }
+.team-card-v2 .info .role { font-size: 0.82rem; color: var(--ink-soft); margin-top: 2px; }
+.team-card-v2 .card-socials { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.team-card-v2 .card-socials a { color: var(--ink-soft); transition: color 0.2s var(--ease); }
+.team-card-v2 .card-socials a:hover { color: var(--ink); }
 .team-card-v2 .card-socials svg { width: 15px; height: 15px; fill: currentColor; display: block; }
 @media (max-width: 980px) {
   .team-layout { grid-template-columns: 1fr; gap: 30px; }
   .team-intro-sticky { position: static; }
   .team-grid-2x2 { padding-left: 0; }
 }
-@media (max-width: 720px) {
-  .team-grid-2x2 { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .team-grid-2x2 { grid-template-columns: 1fr 1fr; gap: 30px 16px; }
 }
 
 /* ---------- solutions split (image 2/3 + text 1/3) ---------- */
