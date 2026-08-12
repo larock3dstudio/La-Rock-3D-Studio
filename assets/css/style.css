@@ -282,26 +282,39 @@ section.tight { padding: 70px 0; }
 .stat .label { font-size: 0.95rem; color: var(--ink-soft); max-width: 160px; }
 .section-dark .stat .label { color: rgba(255,255,255,0.65); }
 
-/* 2-image parallax collage (matches Salient's stacked/offset image rows) */
-.collage2 { position: relative; height: 90vh; }
-.collage2 .base { position: absolute; inset: 0 10% 0 0; border-radius: 3px; overflow: hidden; }
-.collage2 .base img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
-.collage2 .overlap {
-  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 42%; height: 50vh; border-radius: 3px; overflow: hidden;
-  box-shadow: 0 50px 100px rgba(0,0,0,0.4);
+/* full-bleed split section: text column + edge-to-edge image column with a
+   floating second image straddling the seam (matches Salient's full_width_content
+   row with a plain background-image column plus an absolutely-positioned one) */
+.split-bleed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 92vh;
 }
-.collage2 .overlap img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); will-change: transform; }
-.collage2.flip .base { inset: 0 0 0 10%; }
-.collage2.flip .overlap { left: auto; right: 0; }
+.split-bleed .split-text { padding: 60px 7% 60px 9%; }
+.split-bleed.reverse .split-text { padding: 60px 9% 60px 7%; }
+
+.split-media { position: relative; height: 92vh; overflow: visible; }
+.media-base { position: absolute; inset: 0; overflow: hidden; }
+.media-base img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
+
+.media-float {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 42%; height: 52vh; overflow: hidden; z-index: 2;
+  box-shadow: 0 50px 110px rgba(0,0,0,0.45);
+}
+.media-float img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); will-change: transform; }
+.split-bleed.reverse .media-float { left: auto; right: 0; }
 
 @media (max-width: 980px) {
-  .collage2 { height: 70vh; }
-  .collage2 .overlap { height: 40vh; width: 46%; }
+  .split-bleed { grid-template-columns: 1fr; min-height: 0; }
+  .split-bleed .split-text { padding: 50px 8%; order: 2; }
+  .split-media { height: 70vh; order: 1; }
+  .media-float { height: 38vh; width: 48%; }
 }
 @media (max-width: 720px) {
-  .collage2 { height: 60vh; }
-  .collage2 .overlap { height: 35vh; width: 55%; }
+  .split-media { height: 58vh; }
+  .media-float { height: 32vh; width: 58%; }
 }
 
 /* inline images within body text (always visible, small circular) */
