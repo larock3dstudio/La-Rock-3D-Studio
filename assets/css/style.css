@@ -370,9 +370,10 @@ section.tight { padding: 70px 0; }
 
 .marquee-track.rtl { animation-direction: reverse; }
 .marquee-track.outline span {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ink);
-  text-stroke: 1px var(--ink);
+  color: var(--bg);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
   opacity: 1;
 }
 
