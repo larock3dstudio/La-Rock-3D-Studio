@@ -446,7 +446,7 @@ section.tight { padding: 70px 0; }
 .gradient-section .marquee-track span { color: rgba(255,255,255,0.9); opacity: 1; }
 .gradient-section .marquee:first-of-type { position: relative; z-index: 3; }
 .gradient-section .overlap-img {
-  display: block; width: 100%; max-width: 1600px; margin: -20vw auto 0; position: relative; z-index: 2;
+  display: block; width: 100%; max-width: 1850px; margin: -20vw auto 0; position: relative; z-index: 2;
 }
 .gradient-section .overlap-img img { width: 100%; display: block; image-rendering: -webkit-optimize-contrast; }
 
