@@ -482,7 +482,7 @@ section.tight { padding: 70px 0; }
 .portfolio-split .p-card:hover .view-tag { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 /* ---------- portfolio ---------- */
-.portfolio-intro { max-width: 640px; margin: 0 auto 60px; text-align: center; }
+.portfolio-intro { max-width: 900px; margin: 0 auto 60px; text-align: center; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .portfolio-grid.wide { grid-template-columns: repeat(3, 1fr); }
 .p-card { display: block; }
