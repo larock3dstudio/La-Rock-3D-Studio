@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".media-base img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
   document.querySelectorAll(".media-float img").forEach((el) => parallaxEls.push({ el, speed: 0.14, max: 45, scale: 1.18 }));
   document.querySelectorAll(".solutions-media img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
+  document.querySelectorAll(".project-intro-media img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.06 }));
 
   if (parallaxEls.length) {
     let ticking = false;
@@ -94,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevBtn = wrap?.querySelector(".carousel-arrow.prev");
     const nextBtn = wrap?.querySelector(".carousel-arrow.next");
     const step = () => {
-      const card = track.querySelector(".c-card");
+      const card = track.querySelector(".c-card, .g-card");
       if (!card) return track.clientWidth * 0.8;
       const style = getComputedStyle(track);
       return card.getBoundingClientRect().width + parseFloat(style.gap || 28);
@@ -212,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------- lightbox for project galleries ----------
-  const galleryLinks = Array.from(document.querySelectorAll(".gallery a"));
+  const galleryLinks = Array.from(document.querySelectorAll(".gallery a, .project-gallery a"));
   if (galleryLinks.length) {
     const lb = document.createElement("div");
     lb.className = "lightbox";
