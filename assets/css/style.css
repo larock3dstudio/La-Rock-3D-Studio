@@ -310,7 +310,7 @@ section.tight { padding: 70px 0; }
 .split-media { position: relative; height: 92vh; overflow: visible; }
 /* base is inset 20% on the seam side (away from center), flush to the outer viewport edge */
 .media-base { position: absolute; top: 0; bottom: 0; left: 20%; right: 0; overflow: hidden; }
-.media-base img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
+.media-base img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); will-change: transform; }
 .split-bleed.reverse .media-base { left: 0; right: 20%; }
 
 /* float starts right at the seam (more centered) and reaches into the base */
@@ -319,7 +319,7 @@ section.tight { padding: 70px 0; }
   width: 40%; height: 52vh; overflow: hidden; z-index: 2;
   box-shadow: 0 50px 110px rgba(0,0,0,0.45);
 }
-.media-float img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); will-change: transform; }
+.media-float img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.26); will-change: transform; }
 .split-bleed.reverse .media-float { left: auto; right: 0; }
 
 @media (max-width: 980px) {
@@ -545,7 +545,7 @@ section.tight { padding: 70px 0; }
 /* ---------- solutions split (image 2/3 + text 1/3) ---------- */
 .solutions-split { display: grid; grid-template-columns: 2fr 1fr; align-items: center; min-height: 90vh; }
 .solutions-media { position: relative; height: 90vh; overflow: hidden; }
-.solutions-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
+.solutions-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.13); will-change: transform; }
 .solutions-text { padding: 6% 6%; }
 .solutions-text p { color: var(--ink-soft); }
 @media (max-width: 980px) {
@@ -714,7 +714,7 @@ section.tight { padding: 70px 0; }
 /* ---------- project intro split (image 7/12 + text 5/12) ---------- */
 .project-intro-split { display: grid; grid-template-columns: 7fr 5fr; align-items: center; padding: 10% 5% 5%; gap: 0; }
 .project-intro-media { height: 70vh; overflow: hidden; border-radius: 3px; margin-right: 3%; }
-.project-intro-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); will-change: transform; }
+.project-intro-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); will-change: transform; }
 .project-intro-text { padding-left: 3%; }
 .project-intro-text h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); margin: 0 0 14px; }
 .project-intro-text p { color: var(--ink-soft); font-size: 1.05rem; margin: 0; }

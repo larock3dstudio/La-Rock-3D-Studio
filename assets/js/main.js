@@ -24,10 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- collage parallax on scroll ----------
   const parallaxEls = [];
-  document.querySelectorAll(".media-base img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
-  document.querySelectorAll(".media-float img").forEach((el) => parallaxEls.push({ el, speed: 0.14, max: 45, scale: 1.18 }));
-  document.querySelectorAll(".solutions-media img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.08 }));
-  document.querySelectorAll(".project-intro-media img").forEach((el) => parallaxEls.push({ el, speed: 0.05, max: 22, scale: 1.06 }));
+  document.querySelectorAll(".media-base img").forEach((el) => parallaxEls.push({ el, speed: 0.07, max: 45, scale: 1.14 }));
+  document.querySelectorAll(".media-float img").forEach((el) => parallaxEls.push({ el, speed: 0.16, max: 65, scale: 1.26 }));
+  document.querySelectorAll(".solutions-media img").forEach((el) => parallaxEls.push({ el, speed: 0.065, max: 42, scale: 1.13 }));
+  document.querySelectorAll(".project-intro-media img").forEach((el) => parallaxEls.push({ el, speed: 0.065, max: 42, scale: 1.14 }));
 
   if (parallaxEls.length) {
     let ticking = false;
