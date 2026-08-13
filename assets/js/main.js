@@ -29,7 +29,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".solutions-media img").forEach((el) => parallaxEls.push({ el, speed: 0.065, max: 42, scale: 1.13 }));
   document.querySelectorAll(".project-intro-media img").forEach((el) => parallaxEls.push({ el, speed: 0.065, max: 42, scale: 1.14 }));
 
-  if (parallaxEls.length) {
+  // the floating window itself drifts independently from its image (not just the
+  // image parallaxing inside a static box) — moves the opposite way from the
+  // internal image parallax, same direction as its own scroll displacement
+  const boxParallaxEls = [];
+  document.querySelectorAll(".media-float").forEach((el) => boxParallaxEls.push({ el, speed: 0.2, max: 100 }));
+
+  if (parallaxEls.length || boxParallaxEls.length) {
     let ticking = false;
     const updateParallax = () => {
       const vh = window.innerHeight;
@@ -38,6 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const centerOffset = rect.top + rect.height / 2 - vh / 2;
         const shift = Math.max(-max, Math.min(max, centerOffset * speed * -1));
         el.style.transform = `translateY(${shift.toFixed(1)}px) scale(${scale})`;
+      });
+      boxParallaxEls.forEach(({ el, speed, max }) => {
+        const rect = el.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+        const shift = Math.max(-max, Math.min(max, centerOffset * speed));
+        el.style.transform = `translateY(calc(-50% + ${shift.toFixed(1)}px))`;
       });
       ticking = false;
     };
