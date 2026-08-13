@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------- cursor-following "view" indicator on portfolio cards ----------
-  document.querySelectorAll(".portfolio-split .p-img").forEach((box) => {
+  document.querySelectorAll(".portfolio-split .p-img, .portfolio-grid .p-img").forEach((box) => {
     const tag = box.querySelector(".view-tag");
     if (!tag) return;
     box.addEventListener("mousemove", (e) => {

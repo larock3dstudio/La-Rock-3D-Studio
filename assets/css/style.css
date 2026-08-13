@@ -580,12 +580,23 @@ section.tight { padding: 70px 0; }
 
 /* ---------- portfolio ---------- */
 .portfolio-intro { max-width: 900px; margin: 0 auto 60px; text-align: center; }
-.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 .portfolio-grid.wide { grid-template-columns: repeat(3, 1fr); }
+.portfolio-grid .p-card.wide-card { grid-column: span 2; }
 .p-card { display: block; }
-.p-card .p-img { position: relative; overflow: hidden; border-radius: 3px; aspect-ratio: 4/3; background: var(--black); }
+.p-card .p-img { position: relative; overflow: hidden; border-radius: 10px; height: 50vh; background: var(--black); }
 .p-card .p-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
 .p-card:hover .p-img img { transform: scale(1.06); }
+.p-card .p-img .view-tag {
+  position: absolute; top: 50%; left: 50%; width: 74px; height: 74px; border-radius: 50%;
+  background: var(--accent); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.7);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  z-index: 3;
+}
+.p-card:hover .p-img .view-tag { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .p-card .p-info { padding-top: 20px; }
 .p-card .p-tags { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 8px; display: block; }
 .p-card .p-title {
@@ -602,23 +613,33 @@ section.tight { padding: 70px 0; }
 .section-dark .p-card .p-title::after { color: var(--white); background: var(--white); }
 .section-dark .p-card .p-tags { color: var(--accent); }
 
-.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 50px; }
-.filter-bar button {
-  font-family: var(--font-head);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 10px 20px;
-  border-radius: 40px;
-  border: 1px solid var(--line);
-  background: var(--white);
-  cursor: pointer;
-  transition: all 0.25s var(--ease);
+/* ---------- projects filter sidebar ---------- */
+.projects-layout { display: grid; grid-template-columns: 200px 1fr; gap: 50px; align-items: start; }
+.projects-filter-sidebar { position: sticky; top: 130px; }
+.projects-filter-sidebar h4 {
+  font-family: var(--font-head); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 20px;
 }
-.filter-bar button:hover { border-color: var(--accent-dark); }
-.filter-bar button.active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.filter-bar { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.filter-bar button {
+  background: none; border: none; padding: 0; margin: 0; text-align: left;
+  display: inline-block; width: fit-content; position: relative;
+  font-family: var(--font-head); font-size: 0.95rem; font-weight: 500;
+  color: var(--ink-soft); cursor: pointer; transition: color 0.2s var(--ease);
+}
+.filter-bar button::after {
+  content: ""; position: absolute; left: 0; bottom: -3px; width: 0; height: 1px; background: var(--accent-dark);
+  transition: width 0.3s var(--ease);
+}
+.filter-bar button:hover { color: var(--ink); }
+.filter-bar button.active { color: var(--accent-dark); }
+.filter-bar button.active::after { width: 100%; }
 .p-card.hidden { display: none; }
+@media (max-width: 980px) {
+  .projects-layout { grid-template-columns: 1fr; gap: 26px; }
+  .projects-filter-sidebar { position: static; }
+  .filter-bar { flex-direction: row; flex-wrap: wrap; gap: 10px 24px; }
+}
 
 /* ---------- 360 tour ---------- */
 .tour-wrap { border-radius: 4px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
@@ -752,6 +773,8 @@ footer a:hover { color: var(--accent); }
   .offcanvas-links a { font-size: 1.6rem; }
 
   .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-grid .p-card.wide-card { grid-column: span 1; }
+  .p-card .p-img { height: 40vh; }
   .team-grid { grid-template-columns: 1fr; }
   .footer-top { grid-template-columns: 1fr; gap: 34px; }
   .value-row { grid-template-columns: 1fr; gap: 10px; }
