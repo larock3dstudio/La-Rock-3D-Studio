@@ -544,15 +544,15 @@ section.tight { padding: 70px 0; }
   .team-card-v2 .avatar { width: 140px; height: 140px; }
 }
 
-/* ---------- solutions split (image 2/3 + text 1/3) ---------- */
-.solutions-split { display: grid; grid-template-columns: 2fr 1fr; align-items: center; min-height: 90vh; }
-.solutions-media { position: relative; height: 90vh; overflow: hidden; }
+/* ---------- solutions split (image 7/12 + text 5/12, equal height) ---------- */
+.solutions-split { display: grid; grid-template-columns: 7fr 5fr; align-items: stretch; min-height: 70vh; }
+.solutions-media { position: relative; height: 100%; min-height: 70vh; overflow: hidden; }
 .solutions-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.13); will-change: transform; }
-.solutions-text { padding: 6% 6%; }
+.solutions-text { padding: 6% 6%; display: flex; flex-direction: column; justify-content: center; }
 .solutions-text p { color: var(--ink-soft); }
 @media (max-width: 980px) {
   .solutions-split { grid-template-columns: 1fr; min-height: 0; }
-  .solutions-media { height: 60vh; }
+  .solutions-media { height: 60vh; min-height: 0; }
   .solutions-text { padding: 50px 8%; }
 }
 
@@ -567,11 +567,11 @@ section.tight { padding: 70px 0; }
   padding: 45px 0; border-top: 1px solid var(--line);
 }
 .values-v2 .value-row-new:last-child { border-bottom: 1px solid var(--line); }
-.values-v2 .value-row-new.in .highlighted-heading em { background-size: 100% 0.32em; }
+.values-v2 .value-row-new.in .highlighted-heading em { background-size: 100% 0.85em; }
 .values-v2 .highlighted-heading { font-size: clamp(1.5rem, 2.2vw, 2.4rem); font-weight: 600; margin: 0 0 16px; line-height: 1.3; }
 .values-v2 .highlighted-heading em {
   font-style: normal; background-image: linear-gradient(90deg, var(--accent), #b4fc6c);
-  background-repeat: no-repeat; background-size: 0% 0.32em; background-position: 0 88%;
+  background-repeat: no-repeat; background-size: 0% 0.85em; background-position: 0 65%;
   transition: background-size 0.9s cubic-bezier(0.15, 0.75, 0.4, 1);
   transition-delay: 0.2s;
   padding: 0 0.05em;
